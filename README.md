@@ -1,16 +1,29 @@
-# Backend engineering
+# Abhisekh Bisoyi
 
-I build systems that move data between products. A question that comes up in sync engines is what to do with a child record when its parent hasn't arrived yet. I built Relayforge so you can reproduce that case locally and see exactly what the next sync does.
+I build backend services in Go, Java and Python. I work directly with customer teams to turn integration problems into software they can operate. My favourite problems start when a system has only part of the truth. What happens if a parent record arrives late, a page looks unchanged, or a customer needs a reply before a booking is confirmed?
 
-## Relayforge
+## Three small systems you can run locally
 
-[Relayforge](https://github.com/I-am-abhi/relayforge) is a connector marketplace and sync engine written in Go and SQLite. A Model Context Protocol (MCP) client operates it over stdio. Two synthetic feeds make the behavior easy to inspect.
+### [Relayforge](https://github.com/I-am-abhi/relayforge) · Go, SQLite, MCP
 
-- **Out-of-order records.** A child can be imported with a pending parent link. Each sync page stores its records, resolves available links and advances the checkpoint in one transaction. A checkpoint failure rolls back the page.
-- **Connector upgrades.** Closing a listing blocks new installations. Existing workspaces can still install a patch and resume at their saved cursor.
+A connector receives a task before its parent project. The first page records the unresolved link. When the parent arrives, the next page connects them. A failed checkpoint rolls back the whole page.
 
-From a clone, run `go run ./cmd/relayforge demo` to watch the MCP client sync both pages and upgrade the connector. [Sync implementation](https://github.com/I-am-abhi/relayforge/blob/main/internal/platform/sync.go) · [Failure and concurrency tests](https://github.com/I-am-abhi/relayforge/blob/main/internal/platform/platform_test.go)
+Run `go run ./cmd/relayforge demo` from the repository root. Watch the cursor survive a connector upgrade.
 
-## Developer tools
+[Sync transaction](https://github.com/I-am-abhi/relayforge/blob/main/internal/platform/sync.go) · [Restart, rollback and concurrency tests](https://github.com/I-am-abhi/relayforge/blob/main/internal/platform/platform_test.go)
 
-I also built a Markdown-to-PDF tool that renders Mermaid diagrams. It has a CLI, a VS Code extension and a web app. [MarkdownMermaidPDF](https://github.com/I-am-abhi/MarkdownMermaidPDF)
+### [Kelvin Desk](https://github.com/I-am-abhi/kelvin-desk) · Go, customer operations
+
+An offline review queue groups repeat requests, drafts routine updates and flags cases that need a person. The demo uses five fictional messages and sends nothing.
+
+Run `go run . > review.html` and open the file. Compare a draft with a case held for review.
+
+[Client pilot note](https://github.com/I-am-abhi/kelvin-desk/blob/main/CLIENT.md) · [Decision rules](https://github.com/I-am-abhi/kelvin-desk/blob/main/policy.go)
+
+### [Folio Crawl](https://github.com/I-am-abhi/folio-crawl) · Go, HTTP caching
+
+An unchanged index can still link to a changed document. The crawler saves outgoing links with HTTP validators so a 304 response still lets it revisit the child pages.
+
+Run `go test -run TestReplayDemo -v` to compare two crawls without a live site.
+
+[LinkedIn](https://www.linkedin.com/in/abhisekh-bisoyi/)
